@@ -1,0 +1,212 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import * as Tabs from "@radix-ui/react-tabs";
+import { useInView } from "framer-motion";
+import { MicIcon, MicOffIcon, PhoneIcon, VideoIcon, VideoOffIcon } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { CallCountdownDisplay } from "@/modules/call/ui/components/call-countdown";
+import MatrixOrb from "@/modules/call/ui/components/matrix-orb";
+
+import { landingScenes } from "./landing-scenes";
+import { LandingShowcase } from "./landing-showcase";
+
+const phaseEnds = [1050, 3650, 4700, 7300, 8350, 12650] as const;
+const sceneDuration = phaseEnds[phaseEnds.length - 1];
+
+type Playback = { sceneIndex: number; elapsed: number };
+
+const motionPreference = "(prefers-reduced-motion: reduce)";
+
+function subscribeToMotionPreference(onChange: () => void) {
+  const preference = window.matchMedia(motionPreference);
+  preference.addEventListener("change", onChange);
+  return () => preference.removeEventListener("change", onChange);
+}
+
+export function LandingCallPreview() {
+  const preview = useRef<HTMLDivElement>(null);
+  const inView = useInView(preview, { amount: 0.2 });
+  const reducedMotion = useSyncExternalStore(
+    subscribeToMotionPreference,
+    () => window.matchMedia(motionPreference).matches,
+    () => false,
+  );
+  const [microphoneOn, setMicrophoneOn] = useState(true);
+  const [cameraOn, setCameraOn] = useState(false);
+  const [playback, setPlayback] = useState<Playback>({ sceneIndex: 0, elapsed: 0 });
+  const scene = landingScenes[playback.sceneIndex];
+  const lines = [scene.you, scene.them, scene.youAgain];
+  const step = phaseEnds.findIndex((end) => playback.elapsed < end);
+  const remaining = 30 * 60 - Math.floor(playback.elapsed / 1000);
+  const animating = inView && !reducedMotion;
+  const completedTurns = reducedMotion ? lines.length : Math.ceil(step / 2);
+  const speaking = !reducedMotion && step % 2 === 0;
+  const userSpeaking = speaking && completedTurns % 2 === 0;
+  const counterpartSpeaking = speaking && !userSpeaking;
+
+  function selectScene(id: string) {
+    const sceneIndex = landingScenes.findIndex((item) => item.id === id);
+    if (sceneIndex < 0) return;
+    setPlayback((current) => current.sceneIndex === sceneIndex ? current : { sceneIndex, elapsed: 0 });
+  }
+
+  useEffect(() => {
+    if (!animating) return;
+
+    const nextSecond = (Math.floor(playback.elapsed / 1000) + 1) * 1000;
+    const nextTick = Math.min(phaseEnds[step], nextSecond);
+    const timer = window.setTimeout(() => {
+      setPlayback((current) => {
+        if (current !== playback) return current;
+        return nextTick === sceneDuration
+          ? { sceneIndex: (current.sceneIndex + 1) % landingScenes.length, elapsed: 0 }
+          : { ...current, elapsed: nextTick };
+      });
+    }, nextTick - playback.elapsed);
+    return () => window.clearTimeout(timer);
+  }, [animating, playback, step]);
+
+  return (
+    <section id="product" aria-label="Practice scenarios" className="landing-shell scroll-mt-24 pb-16 md:pb-20">
+      <Tabs.Root value={scene.id} onValueChange={selectScene} activationMode="manual">
+        <Tabs.List
+          aria-label="Practice scenario"
+          className="landing-call-tabs mx-auto flex w-fit max-w-full flex-wrap justify-center"
+        >
+          {landingScenes.map((item) => (
+            <Tabs.Trigger
+              key={item.id}
+              value={item.id}
+              onClick={() => selectScene(item.id)}
+              className="relative shrink-0 rounded-sm px-1.5 py-2.5 text-[11px] text-[var(--wiora-mute)] outline-offset-2 hover:text-[var(--wiora-ink)] focus-visible:outline-2 sm:px-3.5 sm:text-[13px] md:px-4 md:text-sm data-[state=active]:text-[var(--wiora-ink)] data-[state=active]:after:absolute data-[state=active]:after:inset-x-1.5 data-[state=active]:after:bottom-0 data-[state=active]:after:h-px data-[state=active]:after:bg-current sm:data-[state=active]:after:inset-x-3"
+            >
+              {item.label}
+            </Tabs.Trigger>
+          ))}
+        </Tabs.List>
+
+        <Tabs.Content value={scene.id} className="mt-3 rounded-sm outline-offset-2 focus-visible:outline-2">
+          <ol className="sr-only" aria-label={`${scene.title} example transcript`}>
+            {lines.map((line, index) => (
+              <li key={line}>{index === 1 ? scene.counterpart : "You"}: {line}</li>
+            ))}
+          </ol>
+          <div
+            ref={preview}
+            className="landing-call-preview wiora-interview grid grid-rows-[auto_minmax(min-content,1fr)_auto] gap-y-5"
+          >
+            <header aria-hidden className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs text-white/55">Live session</p>
+                <p className="mt-0.5 text-base font-medium tracking-tight md:text-lg">{scene.title}</p>
+              </div>
+              <div className="shrink-0">
+                <CallCountdownDisplay minutes={Math.floor(remaining / 60)} seconds={remaining % 60} compact />
+              </div>
+            </header>
+
+            <div aria-hidden className="grid grid-cols-2 items-center gap-x-4 gap-y-3 self-center md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,0.85fr)] md:gap-x-8">
+              <div className="relative mx-auto aspect-square w-full max-w-[7.5rem] md:max-w-72">
+                <MatrixOrb
+                  state={userSpeaking ? "listening" : counterpartSpeaking ? "thinking" : "idle"}
+                  paused={!animating}
+                  size={288}
+                  color="#f5f5f4"
+                  className="absolute inset-0 [&_canvas]:max-h-full [&_canvas]:max-w-full"
+                />
+              </div>
+
+              <ol className="col-span-2 row-start-2 mx-auto grid min-h-[13rem] w-full max-w-xl grid-rows-3 gap-1 md:col-span-1 md:col-start-2 md:row-start-1 md:min-h-[14rem]">
+                {lines.map((line, index) => {
+                  const own = index !== 1;
+                  const visible = index < completedTurns;
+                  const isSpeaking = speaking && index === completedTurns;
+                  return (
+                    <li key={line} className={cn("relative flex", own ? "justify-end text-right" : "justify-start text-left")}>
+                      <div
+                        className={cn(
+                          "w-fit max-w-[92%] py-1 sm:max-w-[85%]",
+                          !visible && !isSpeaking && "invisible",
+                        )}
+                      >
+                        <p className="text-[11px] tracking-wide text-white/55">{own ? "You" : scene.counterpart}</p>
+                        <p
+                          className={cn(
+                            "mt-1.5 text-sm leading-relaxed md:text-[15px]",
+                            !visible && "invisible",
+                            visible && index === completedTurns - 1 && !reducedMotion && "landing-call-line",
+                          )}
+                        >
+                          {line}
+                        </p>
+                        {isSpeaking && (
+                          <span className={cn("absolute top-7 flex gap-1", own ? "right-0" : "left-0")}>
+                            {[0, 140, 280].map((delay) => (
+                              <span
+                                key={delay}
+                                className={cn("size-1.5 rounded-full bg-white/80", animating && "call-bubble-dot")}
+                                style={{ animationDelay: `${delay}ms` }}
+                              />
+                            ))}
+                          </span>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+
+              <div className="mx-auto flex w-full max-w-[6rem] flex-col items-center gap-2 md:max-w-40">
+                <div className={cn(
+                  "relative flex aspect-square w-full items-center justify-center rounded-[20px] border border-white/10 bg-black/30 text-xl font-medium tracking-tight transition-colors motion-reduce:transition-none md:rounded-[24px] md:text-2xl",
+                  userSpeaking && "border-[#c4a07a]/60",
+                )}>
+                  Y
+                  <span className="absolute bottom-2 left-2 flex size-5 items-center justify-center rounded-full border border-white/10 bg-black/50 md:bottom-3 md:left-3 md:size-7">
+                    {cameraOn ? <VideoIcon className="size-3 md:size-3.5" /> : <VideoOffIcon className="size-3 md:size-3.5" />}
+                  </span>
+                </div>
+                <p className="text-xs text-white/55">You</p>
+              </div>
+            </div>
+
+            <div className="flex justify-center">
+              <div className="flex items-center gap-1.5 rounded-full border border-white/12 bg-[#1a1a1a]/80 px-2 py-1.5">
+                <button
+                  type="button"
+                  aria-label={microphoneOn ? "Mute preview microphone" : "Unmute preview microphone"}
+                  aria-pressed={microphoneOn}
+                  onClick={() => setMicrophoneOn((value) => !value)}
+                  className="wiora-glass-control outline-offset-2 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  {microphoneOn ? <MicIcon aria-hidden className="size-4" /> : <MicOffIcon aria-hidden className="size-4" />}
+                </button>
+                <button
+                  type="button"
+                  aria-label={cameraOn ? "Turn preview camera off" : "Turn preview camera on"}
+                  aria-pressed={cameraOn}
+                  onClick={() => setCameraOn((value) => !value)}
+                  className="wiora-glass-control outline-offset-2 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  {cameraOn ? <VideoIcon aria-hidden className="size-4" /> : <VideoOffIcon aria-hidden className="size-4" />}
+                </button>
+                <button
+                  type="button"
+                  aria-label="End call preview"
+                  className="flex size-10 items-center justify-center rounded-full bg-[#e11d48] transition-colors hover:bg-[#be123c] active:bg-[#9f1239] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <PhoneIcon aria-hidden className="size-4 rotate-[135deg]" />
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="mt-7 md:mt-9">
+            <LandingShowcase scene={scene} />
+          </div>
+        </Tabs.Content>
+      </Tabs.Root>
+    </section>
+  );
+}

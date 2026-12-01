@@ -11,9 +11,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { LandingHero } from "../components/landing-hero";
+import { LandingCallPreview } from "../components/landing-call-preview";
 import { LandingNav } from "../components/landing-nav";
 import { LandingPricing, type LandingPlan } from "../components/landing-pricing";
-import { LandingShowcase } from "../components/landing-showcase";
 import { LandingStages } from "../components/landing-stages";
 import { LandingFooter } from "../components/landing-footer";
 import {
@@ -59,7 +59,7 @@ export const HomeView = ({ plans }: { plans: LandingPlan[] }) => {
     <div className="relative flex w-full flex-col">
       <LandingNav />
       <LandingHero />
-      <LandingShowcase />
+      <LandingCallPreview />
       <LandingProblem />
       <LandingStages />
       <LandingSituations />

@@ -10,6 +10,7 @@
   --landing-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   color: var(--wiora-ink);
   background: var(--wiora-paper);
+  overflow-x: clip;
 }
 
 .landing-display {
@@ -39,6 +40,98 @@
 .landing-shell {
   width: min(1280px, calc(100% - 2rem));
   margin-inline: auto;
+}
+
+.landing-call-tabs {
+  background: linear-gradient(90deg, transparent, var(--wiora-rule) 14% 86%, transparent)
+    bottom / 100% 1px no-repeat;
+}
+
+.landing-call-preview.wiora-interview {
+  --call-fade: clamp(1rem, 3vw, 2.5rem);
+  position: relative;
+  isolation: isolate;
+  min-height: 95vh;
+  min-height: 95svh;
+  padding: calc(clamp(1.75rem, 6vw, 5rem) + 0.625rem) clamp(1rem, 3vw, 2.5rem);
+  background-color: transparent;
+}
+
+.landing-call-preview::before {
+  --call-fade-stops:
+    rgb(0 0 0 / 0%) calc(var(--call-fade) * 0.000000),
+    rgb(0 0 0 / 0.07%) calc(var(--call-fade) * 0.041667),
+    rgb(0 0 0 / 0.51%) calc(var(--call-fade) * 0.083333),
+    rgb(0 0 0 / 1.61%) calc(var(--call-fade) * 0.125000),
+    rgb(0 0 0 / 3.55%) calc(var(--call-fade) * 0.166667),
+    rgb(0 0 0 / 6.45%) calc(var(--call-fade) * 0.208333),
+    rgb(0 0 0 / 10.35%) calc(var(--call-fade) * 0.250000),
+    rgb(0 0 0 / 15.22%) calc(var(--call-fade) * 0.291667),
+    rgb(0 0 0 / 20.99%) calc(var(--call-fade) * 0.333333),
+    rgb(0 0 0 / 27.52%) calc(var(--call-fade) * 0.375000),
+    rgb(0 0 0 / 34.66%) calc(var(--call-fade) * 0.416667),
+    rgb(0 0 0 / 42.22%) calc(var(--call-fade) * 0.458333),
+    rgb(0 0 0 / 50%) calc(var(--call-fade) * 0.500000),
+    rgb(0 0 0 / 57.78%) calc(var(--call-fade) * 0.541667),
+    rgb(0 0 0 / 65.34%) calc(var(--call-fade) * 0.583333),
+    rgb(0 0 0 / 72.48%) calc(var(--call-fade) * 0.625000),
+    rgb(0 0 0 / 79.01%) calc(var(--call-fade) * 0.666667),
+    rgb(0 0 0 / 84.78%) calc(var(--call-fade) * 0.708333),
+    rgb(0 0 0 / 89.65%) calc(var(--call-fade) * 0.750000),
+    rgb(0 0 0 / 93.55%) calc(var(--call-fade) * 0.791667),
+    rgb(0 0 0 / 96.45%) calc(var(--call-fade) * 0.833333),
+    rgb(0 0 0 / 98.39%) calc(var(--call-fade) * 0.875000),
+    rgb(0 0 0 / 99.49%) calc(var(--call-fade) * 0.916667),
+    rgb(0 0 0 / 99.93%) calc(var(--call-fade) * 0.958333),
+    rgb(0 0 0 / 100%) calc(var(--call-fade) * 1.000000),
+    #000 calc(100% - var(--call-fade)),
+    rgb(0 0 0 / 99.93%) calc(100% - var(--call-fade) * 0.958333),
+    rgb(0 0 0 / 99.49%) calc(100% - var(--call-fade) * 0.916667),
+    rgb(0 0 0 / 98.39%) calc(100% - var(--call-fade) * 0.875000),
+    rgb(0 0 0 / 96.45%) calc(100% - var(--call-fade) * 0.833333),
+    rgb(0 0 0 / 93.55%) calc(100% - var(--call-fade) * 0.791667),
+    rgb(0 0 0 / 89.65%) calc(100% - var(--call-fade) * 0.750000),
+    rgb(0 0 0 / 84.78%) calc(100% - var(--call-fade) * 0.708333),
+    rgb(0 0 0 / 79.01%) calc(100% - var(--call-fade) * 0.666667),
+    rgb(0 0 0 / 72.48%) calc(100% - var(--call-fade) * 0.625000),
+    rgb(0 0 0 / 65.34%) calc(100% - var(--call-fade) * 0.583333),
+    rgb(0 0 0 / 57.78%) calc(100% - var(--call-fade) * 0.541667),
+    rgb(0 0 0 / 50%) calc(100% - var(--call-fade) * 0.500000),
+    rgb(0 0 0 / 42.22%) calc(100% - var(--call-fade) * 0.458333),
+    rgb(0 0 0 / 34.66%) calc(100% - var(--call-fade) * 0.416667),
+    rgb(0 0 0 / 27.52%) calc(100% - var(--call-fade) * 0.375000),
+    rgb(0 0 0 / 20.99%) calc(100% - var(--call-fade) * 0.333333),
+    rgb(0 0 0 / 15.22%) calc(100% - var(--call-fade) * 0.291667),
+    rgb(0 0 0 / 10.35%) calc(100% - var(--call-fade) * 0.250000),
+    rgb(0 0 0 / 6.45%) calc(100% - var(--call-fade) * 0.208333),
+    rgb(0 0 0 / 3.55%) calc(100% - var(--call-fade) * 0.166667),
+    rgb(0 0 0 / 1.61%) calc(100% - var(--call-fade) * 0.125000),
+    rgb(0 0 0 / 0.51%) calc(100% - var(--call-fade) * 0.083333),
+    rgb(0 0 0 / 0.07%) calc(100% - var(--call-fade) * 0.041667),
+    rgb(0 0 0 / 0%) calc(100% - var(--call-fade) * 0.000000);
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--call-fade));
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--background);
+  mask-image:
+    linear-gradient(to right, var(--call-fade-stops)),
+    linear-gradient(to bottom, var(--call-fade-stops));
+  mask-composite: intersect;
+}
+
+@keyframes landing-call-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-call-line {
+    animation: landing-call-line-in 240ms ease-out both;
+  }
 }
 
 .landing-room,

@@ -12,6 +12,7 @@ export type MatrixOrbProps = React.ComponentProps<"div"> & {
   size?: number;
   color?: string;
   dots?: number;
+  paused?: boolean;
 };
 
 const TAU = Math.PI * 2;
@@ -87,6 +88,7 @@ const MatrixOrb = ({
   size = 240,
   color = "#2a241c",
   dots = 11,
+  paused = false,
   className,
   ...props
 }: MatrixOrbProps) => {
@@ -164,7 +166,7 @@ const MatrixOrb = ({
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (reduce) {
+    if (reduce || paused) {
       redrawRef.current = () => {
         const current = stateRef.current;
         for (const s of STATES) weights[s] = s === current ? 1 : 0;
@@ -207,7 +209,7 @@ const MatrixOrb = ({
     raf = requestAnimationFrame(frame);
 
     return () => cancelAnimationFrame(raf);
-  }, [size, color, dots, dpr]);
+  }, [size, color, dots, dpr, paused]);
 
   useEffect(() => {
     redrawRef.current?.();

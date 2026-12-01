@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
+import { cn } from "@/lib/utils";
+
 function remainingParts(endsAt: number) {
   const remaining = Math.max(0, endsAt - Date.now());
   const totalSeconds = Math.ceil(remaining / 1000);
@@ -37,9 +39,12 @@ function RollingDigit({ value }: { value: string }) {
   );
 }
 
-function Unit({ value, label }: { value: string; label: string }) {
+function Unit({ value, label, compact }: { value: string; label: string; compact: boolean }) {
   return (
-    <div className="flex min-w-[3.4rem] flex-col items-center rounded-xl border border-white/10 bg-[#1c1c1c] px-2.5 py-1.5">
+    <div className={cn(
+      "flex flex-col items-center rounded-xl border border-white/10 bg-[#1c1c1c] py-1.5",
+      compact ? "min-w-[2.65rem] px-1.5 sm:min-w-[3.4rem] sm:px-2.5" : "min-w-[3.4rem] px-2.5",
+    )}>
       <p className="flex text-lg font-medium leading-none tabular-nums tracking-tight text-[#f5f5f4]">
         {value.split("").map((digit, index) => (
           <RollingDigit key={`${label}-${index}`} value={digit} />
@@ -60,17 +65,22 @@ export function CallCountdown({ endsAt }: { endsAt: number }) {
     return () => clearInterval(timer);
   }, [endsAt]);
 
-  const minutes = String(parts.minutes).padStart(2, "0");
-  const seconds = String(parts.seconds).padStart(2, "0");
+  return <CallCountdownDisplay {...parts} />;
+}
 
+export function CallCountdownDisplay({
+  minutes,
+  seconds,
+  compact = false,
+}: ReturnType<typeof remainingParts> & { compact?: boolean }) {
   return (
     <div
       className="flex items-center gap-2"
       aria-live="polite"
-      aria-label={`${parts.minutes} minutes and ${parts.seconds} seconds remaining`}
+      aria-label={`${minutes} minutes and ${seconds} seconds remaining`}
     >
-      <Unit value={minutes} label="min" />
-      <Unit value={seconds} label="sec" />
+      <Unit value={String(minutes).padStart(2, "0")} label="min" compact={compact} />
+      <Unit value={String(seconds).padStart(2, "0")} label="sec" compact={compact} />
     </div>
   );
 }
