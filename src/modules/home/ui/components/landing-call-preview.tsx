@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import { useInView } from "framer-motion";
 import { MicIcon, MicOffIcon, PhoneIcon, VideoIcon, VideoOffIcon } from "lucide-react";
@@ -15,6 +15,11 @@ const phaseEnds = [1050, 3650, 4700, 7300, 8350, 12650] as const;
 const sceneDuration = phaseEnds[phaseEnds.length - 1];
 
 type Playback = { sceneIndex: number; elapsed: number };
+type CameraRequest = { stream: MediaStream | null };
+
+function stopCameraStream(stream: MediaStream | null | undefined) {
+  stream?.getTracks().forEach((track) => track.stop());
+}
 
 const motionPreference = "(prefers-reduced-motion: reduce)";
 
@@ -33,7 +38,14 @@ export function LandingCallPreview() {
     () => false,
   );
   const [microphoneOn, setMicrophoneOn] = useState(true);
-  const [cameraOn, setCameraOn] = useState(false);
+  const cameraRequest = useRef<CameraRequest | null>(null);
+  const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
+  const [cameraPending, setCameraPending] = useState(false);
+  const [cameraUnavailable, setCameraUnavailable] = useState(false);
+  const cameraOn = cameraStream !== null;
+  const attachCamera = useCallback((video: HTMLVideoElement | null) => {
+    if (video) video.srcObject = cameraStream;
+  }, [cameraStream]);
   const [playback, setPlayback] = useState<Playback>({ sceneIndex: 0, elapsed: 0 });
   const scene = landingScenes[playback.sceneIndex];
   const lines = [scene.you, scene.them, scene.youAgain];
@@ -44,6 +56,54 @@ export function LandingCallPreview() {
   const speaking = !reducedMotion && step % 2 === 0;
   const userSpeaking = speaking && completedTurns % 2 === 0;
   const counterpartSpeaking = speaking && !userSpeaking;
+
+  const releaseCamera = useCallback(() => {
+    const request = cameraRequest.current;
+    cameraRequest.current = null;
+    stopCameraStream(request?.stream);
+  }, []);
+
+  useEffect(() => releaseCamera, [releaseCamera]);
+
+  const closeCamera = useCallback(() => {
+    releaseCamera();
+    setCameraStream(null);
+    setCameraPending(false);
+    setCameraUnavailable(false);
+  }, [releaseCamera]);
+
+  async function toggleCamera() {
+    if (cameraRequest.current) {
+      closeCamera();
+      return;
+    }
+
+    const request: CameraRequest = { stream: null };
+    cameraRequest.current = request;
+    setCameraUnavailable(false);
+    setCameraPending(true);
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      if (cameraRequest.current !== request) {
+        stopCameraStream(stream);
+        return;
+      }
+
+      request.stream = stream;
+      for (const track of stream.getVideoTracks()) {
+        track.addEventListener("ended", () => {
+          if (cameraRequest.current === request) closeCamera();
+        }, { once: true });
+      }
+      setCameraStream(stream);
+      setCameraPending(false);
+    } catch {
+      if (cameraRequest.current !== request) return;
+      closeCamera();
+      setCameraUnavailable(true);
+    }
+  }
 
   function selectScene(id: string) {
     const sceneIndex = landingScenes.findIndex((item) => item.id === id);
@@ -159,10 +219,12 @@ export function LandingCallPreview() {
 
               <div className="mx-auto flex w-full max-w-[6rem] flex-col items-center gap-2 md:max-w-40">
                 <div className={cn(
-                  "relative flex aspect-square w-full items-center justify-center rounded-[20px] border border-white/10 bg-black/30 text-xl font-medium tracking-tight transition-colors motion-reduce:transition-none md:rounded-[24px] md:text-2xl",
+                  "relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[20px] border border-white/10 bg-black/30 text-xl font-medium tracking-tight transition-colors motion-reduce:transition-none md:rounded-[24px] md:text-2xl",
                   userSpeaking && "border-[#c4a07a]/60",
                 )}>
-                  Y
+                  {cameraOn ? (
+                    <video ref={attachCamera} autoPlay muted playsInline className="absolute inset-0 size-full -scale-x-100 object-cover" />
+                  ) : "Y"}
                   <span className="absolute bottom-2 left-2 flex size-5 items-center justify-center rounded-full border border-white/10 bg-black/50 md:bottom-3 md:left-3 md:size-7">
                     {cameraOn ? <VideoIcon className="size-3 md:size-3.5" /> : <VideoOffIcon className="size-3 md:size-3.5" />}
                   </span>
@@ -171,7 +233,7 @@ export function LandingCallPreview() {
               </div>
             </div>
 
-            <div className="flex justify-center">
+            <div className="flex flex-col items-center gap-2">
               <div className="flex items-center gap-1.5 rounded-full border border-white/12 bg-[#1a1a1a]/80 px-2 py-1.5">
                 <button
                   type="button"
@@ -184,9 +246,9 @@ export function LandingCallPreview() {
                 </button>
                 <button
                   type="button"
-                  aria-label={cameraOn ? "Turn preview camera off" : "Turn preview camera on"}
+                  aria-label={cameraPending ? "Cancel camera request" : cameraOn ? "Turn preview camera off" : "Turn preview camera on"}
                   aria-pressed={cameraOn}
-                  onClick={() => setCameraOn((value) => !value)}
+                  onClick={toggleCamera}
                   className="wiora-glass-control outline-offset-2 focus-visible:outline-2 focus-visible:outline-white"
                 >
                   {cameraOn ? <VideoIcon aria-hidden className="size-4" /> : <VideoOffIcon aria-hidden className="size-4" />}
@@ -194,11 +256,17 @@ export function LandingCallPreview() {
                 <button
                   type="button"
                   aria-label="End call preview"
+                  onClick={closeCamera}
                   className="flex size-10 items-center justify-center rounded-full bg-[#e11d48] transition-colors hover:bg-[#be123c] active:bg-[#9f1239] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <PhoneIcon aria-hidden className="size-4 rotate-[135deg]" />
                 </button>
               </div>
+              {cameraUnavailable && (
+                <p role="status" className="text-center text-xs text-white/75">
+                  Camera unavailable. Check your browser’s camera permissions and try again.
+                </p>
+              )}
             </div>
           </div>
         </Tabs.Content>
