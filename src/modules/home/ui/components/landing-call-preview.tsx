@@ -10,7 +10,6 @@ import { CallCountdownDisplay } from "@/modules/call/ui/components/call-countdow
 import MatrixOrb from "@/modules/call/ui/components/matrix-orb";
 
 import { landingScenes } from "./landing-scenes";
-import { LandingShowcase } from "./landing-showcase";
 
 const phaseEnds = [1050, 3650, 4700, 7300, 8350, 12650] as const;
 const sceneDuration = phaseEnds[phaseEnds.length - 1];
@@ -73,7 +72,7 @@ export function LandingCallPreview() {
       <Tabs.Root value={scene.id} onValueChange={selectScene} activationMode="manual">
         <Tabs.List
           aria-label="Practice scenario"
-          className="landing-call-tabs mx-auto flex w-fit max-w-full flex-wrap justify-center"
+          className="mx-auto flex w-fit max-w-full flex-wrap justify-center"
         >
           {landingScenes.map((item) => (
             <Tabs.Trigger
@@ -201,9 +200,6 @@ export function LandingCallPreview() {
                 </button>
               </div>
             </div>
-          </div>
-          <div className="mt-7 md:mt-9">
-            <LandingShowcase scene={scene} />
           </div>
         </Tabs.Content>
       </Tabs.Root>

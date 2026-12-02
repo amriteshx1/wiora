@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/accordion";
 import { LandingHero } from "../components/landing-hero";
 import { LandingCallPreview } from "../components/landing-call-preview";
+import { LandingCounterpartReel } from "../components/landing-counterpart-reel";
 import { LandingNav } from "../components/landing-nav";
 import { LandingPricing, type LandingPlan } from "../components/landing-pricing";
 import { LandingStages } from "../components/landing-stages";
@@ -61,6 +62,7 @@ export const HomeView = ({ plans }: { plans: LandingPlan[] }) => {
       <LandingHero />
       <LandingCallPreview />
       <LandingProblem />
+      <LandingCounterpartReel />
       <LandingStages />
       <LandingSituations />
       <LandingAfter />

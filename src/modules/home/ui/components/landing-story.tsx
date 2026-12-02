@@ -1,5 +1,8 @@
 "use client";
 
+import { Fragment, useEffect, useRef } from "react";
+
+import { BxsQuoteAltLeftIcon, BxsQuoteAltRightIcon } from "@/components/ui/quote-icons";
 import { Reveal } from "@/modules/home/ui/components/landing-ui";
 
 const situations = [
@@ -29,22 +32,90 @@ const situations = [
   },
 ];
 
-export function LandingProblem() {
+const statementLead = "You can script your answers. You cannot script theirs.";
+const statementBody = "The follow-up you didn’t expect. The objection that changes the conversation. Meet an AI counterpart who responds to what you say,";
+const statementClosing = "so you can find your footing before the real conversation.";
+const conversationStatement = `${statementLead} ${statementBody} ${statementClosing}`;
+const statementWords = conversationStatement.split(" ");
+const leadWordCount = statementLead.split(" ").length;
+
+function StatementQuote({ side, index }: { side: "left" | "right"; index: number }) {
+  const Icon = side === "left" ? BxsQuoteAltLeftIcon : BxsQuoteAltRightIcon;
   return (
-    <section>
-      <div className="landing-shell grid items-start gap-8 py-10 md:py-14 lg:grid-cols-2 lg:gap-12">
-        <Reveal>
-          <h2 className="landing-section-title max-w-[16ch]">
-            You can script your answers. You cannot script theirs.
-          </h2>
-        </Reveal>
-        <Reveal delay={0.04}>
-          <p className="text-[15px] leading-relaxed text-[var(--wiora-mute)] md:mt-1.5 md:text-base md:leading-[1.65]">
-            The other person will not stay on your list. Follow-ups arrive while
-            you are still speaking. Sit in that conversation live, with an AI
-            counterpart, before it happens for real.
-          </p>
-        </Reveal>
+    <span className={`landing-statement-quote ${side === "left" ? "mr-[0.2em]" : "ml-[0.2em]"}`}>
+      <Icon focusable="false" className="block size-full" />
+      <span className="landing-statement-ink" style={{
+        opacity: `clamp(0, calc(var(--statement-progress, 1) * ${statementWords.length} - ${index}), 1)`,
+      }}>
+        <Icon focusable="false" className="block size-full" />
+      </span>
+    </span>
+  );
+}
+
+export function LandingProblem() {
+  const section = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = section.current;
+    const sticky = panel.current;
+    if (!element || !sticky) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+
+    function update() {
+      frame = 0;
+      if (!element || !sticky) return;
+      const top = parseFloat(getComputedStyle(sticky).top) || 0;
+      const distance = element.offsetHeight - sticky.offsetHeight;
+      const progress = preference.matches ? 1 : Math.min(1, Math.max(0,
+        (top - element.getBoundingClientRect().top) / Math.max(1, distance * 0.85),
+      ));
+      element.style.setProperty("--statement-progress", String(progress));
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    const observer = new ResizeObserver(scheduleUpdate);
+    observer.observe(element);
+    observer.observe(sticky);
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    preference.addEventListener("change", scheduleUpdate);
+    update();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      preference.removeEventListener("change", scheduleUpdate);
+    };
+  }, []);
+
+  return (
+    <section ref={section} className="landing-statement" aria-label="Prepare for the unexpected">
+      <div ref={panel} className="landing-statement-panel landing-shell">
+        <h2 className="landing-statement-text" aria-label={conversationStatement}>
+          {statementWords.map((word, index) => (
+            <Fragment key={index}>
+              {index === leadWordCount && <span aria-hidden className="landing-statement-break" />}
+              <span aria-hidden className="inline-block whitespace-pre">
+                {index === 0 && <StatementQuote side="left" index={index} />}
+                <span className={`landing-statement-word${index < leadWordCount ? " font-semibold" : ""}`}>
+                  {word}
+                  <span className="landing-statement-ink" style={{
+                    opacity: `clamp(0, calc(var(--statement-progress, 1) * ${statementWords.length} - ${index}), 1)`,
+                  }}>{word}</span>
+                </span>
+                {index === leadWordCount - 1 && <StatementQuote side="right" index={index} />}
+                {" "}
+              </span>
+            </Fragment>
+          ))}
+        </h2>
       </div>
     </section>
   );
