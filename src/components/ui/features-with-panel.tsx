@@ -142,11 +142,11 @@ export default function FeaturesWithPanel({ items, toolbar, className }: Feature
                   >
                     <span aria-hidden className={cn(
                       "relative z-[1] flex size-8 shrink-0 items-center justify-center rounded-full border text-xs tabular-nums transition-colors lg:mt-1 lg:size-9",
-                      selected ? "border-[var(--wiora-ink)] bg-[var(--wiora-ink)] text-[var(--wiora-paper)]" : "border-[var(--wiora-rule)] bg-[var(--wiora-mist)] text-[var(--wiora-mute)]",
+                      index <= activeIndex ? "border-[var(--wiora-ink)] bg-[var(--wiora-ink)] text-[var(--wiora-paper)]" : "border-[var(--wiora-rule)] bg-[var(--wiora-mist)] text-[var(--wiora-mute)]",
                     )}>
                       {index < activeIndex ? <CheckIcon className="size-4" /> : index + 1}
                     </span>
-                    <span className={cn("hidden min-w-0 flex-1 transition-opacity lg:block", selected ? "opacity-100" : "opacity-45")}>
+                    <span className={cn("hidden min-w-0 flex-1 transition-opacity lg:block", index <= activeIndex ? "opacity-100" : "opacity-45")}>
                       <span className="landing-workflow-step-title block text-lg font-medium leading-[1.6]">{item.title}</span>
                       {item.description && <span className="mt-1 block text-[13px] font-normal leading-relaxed text-[var(--wiora-mute)]">{item.description}</span>}
                     </span>
