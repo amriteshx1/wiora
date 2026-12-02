@@ -52,7 +52,7 @@ export function LandingCounterpartReel() {
           const item = counterparts[index];
           return (
             <div className="landing-counterpart-tile">
-              {sequence % 2 === 0 && (
+              {sequence % 2 === 1 && (
                 <div className={`landing-counterpart-surface ${surfaces[Math.floor(sequence / 2) % surfaces.length]}`} />
               )}
               <div className="relative z-[2] flex h-full flex-col justify-between p-4 sm:p-6">
