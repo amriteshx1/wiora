@@ -10,7 +10,7 @@ const waveform = [
 
 export function LandingBento() {
   return (
-    <section aria-labelledby="landing-bento-title" className="landing-bento landing-shell">
+    <section aria-labelledby="landing-bento-title" className="landing-bento landing-section-spacing landing-shell">
       <header className="landing-bento-heading">
         <h2 id="landing-bento-title" className="landing-section-title">Inside a rehearsal.</h2>
         <p className="mt-4 text-[15px] leading-relaxed text-[var(--wiora-mute)] md:text-base">

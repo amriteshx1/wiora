@@ -28,7 +28,7 @@ export function LandingCounterpartReel() {
   const visible = useInView(section, { amount: 0.15 });
 
   return (
-    <section ref={section} aria-labelledby="counterpart-reel-title" className="landing-shell pb-8 pt-10 md:pb-12 md:pt-14">
+    <section ref={section} aria-labelledby="counterpart-reel-title" className="landing-shell pt-10 md:pt-14">
       <h2 id="counterpart-reel-title" className="landing-section-title mx-auto max-w-[25ch] px-2 text-center">
         An AI counterpart for the conversation you have coming.
       </h2>

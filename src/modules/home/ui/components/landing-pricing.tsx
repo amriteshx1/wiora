@@ -19,8 +19,8 @@ export type LandingPlan = {
 
 export function LandingPricing({ plans }: { plans: LandingPlan[] }) {
   return (
-    <section id="credits" className="scroll-mt-24">
-      <div className="landing-shell flex flex-col gap-12 py-16 md:gap-14 md:py-24">
+    <section id="credits" className="landing-section-spacing scroll-mt-24">
+      <div className="landing-shell flex flex-col gap-12 md:gap-14">
         <Reveal className="text-center">
           <h2 className="landing-section-title">Credits, not a subscription</h2>
           <p className="mt-4 text-[15px] leading-relaxed text-[var(--wiora-mute)] md:text-base">

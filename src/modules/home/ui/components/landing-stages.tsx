@@ -119,7 +119,7 @@ function WorkflowPreview({ title, situation, children }: {
   children: ReactNode;
 }) {
   return (
-    <div className="landing-workflow-glass rounded-[18px] p-5 sm:p-6 lg:min-h-[520px] lg:p-7">
+    <div className="landing-workflow-preview p-5 sm:p-6 lg:min-h-[520px] lg:p-7">
       <header className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--wiora-rule)] pb-4">
         <p className="text-base font-medium tracking-tight">{title}</p>
         <p className="rounded-md border border-[var(--wiora-rule)] px-2.5 py-1 text-[11px] text-[var(--wiora-mute)]">{situation}</p>
@@ -269,8 +269,8 @@ export function LandingStages() {
   ];
 
   return (
-    <section id="workflow" className="scroll-mt-24">
-      <div className="landing-shell py-16 md:py-24">
+    <section id="workflow" className="landing-section-spacing scroll-mt-24">
+      <div className="landing-shell">
         <header className="mb-6 md:mb-10">
           <h2 className="landing-section-title">From the situation to the room.</h2>
           <p className="mt-4 text-[15px] leading-relaxed text-[var(--wiora-mute)] md:text-base">

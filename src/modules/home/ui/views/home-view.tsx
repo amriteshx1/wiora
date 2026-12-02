@@ -66,8 +66,8 @@ export const HomeView = ({ plans }: { plans: LandingPlan[] }) => {
       <LandingBento />
       <LandingPricing plans={plans} />
 
-      <section>
-        <div className="landing-shell grid items-start gap-10 border-t border-[var(--wiora-rule)] py-16 md:grid-cols-2 md:gap-16 md:py-24">
+      <section className="landing-section-spacing">
+        <div className="landing-shell relative grid items-start gap-10 before:absolute before:inset-x-0 before:-top-8 before:border-t before:border-[var(--wiora-rule)] md:grid-cols-2 md:gap-16">
           <Reveal>
             <h2 className="landing-section-title max-w-[12ch]">Before you start.</h2>
             <p className="mt-4 max-w-[40ch] text-[15px] leading-relaxed text-[var(--wiora-mute)] md:text-base">
@@ -94,7 +94,7 @@ export const HomeView = ({ plans }: { plans: LandingPlan[] }) => {
         </div>
       </section>
 
-      <div className="landing-ending landing-fade-frame landing-shell">
+      <div className="landing-ending landing-section-spacing landing-fade-frame landing-shell">
         <section>
           <Reveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-[36rem]">
