@@ -14,10 +14,23 @@
 }
 
 .auth-stage {
+  isolation: isolate;
   background:
     radial-gradient(ellipse 145% 48% at 58% -18%, rgba(46, 78, 74, 0.7), transparent 62%),
     radial-gradient(ellipse 68% 110% at -12% 78%, rgba(139, 90, 82, 0.62), transparent 64%),
     linear-gradient(204deg, #131c1b 0%, #2a3c3a 58%, #5a403c 100%);
+}
+
+.auth-stage::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 70px 70px;
+  mix-blend-mode: overlay;
+  opacity: 0.82;
+  pointer-events: none;
+  content: "";
 }
 
 @media (min-width: 768px) {
