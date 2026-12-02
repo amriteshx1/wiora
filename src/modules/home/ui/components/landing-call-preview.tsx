@@ -72,7 +72,7 @@ export function LandingCallPreview() {
       <Tabs.Root value={scene.id} onValueChange={selectScene} activationMode="manual">
         <Tabs.List
           aria-label="Practice scenario"
-          className="mx-auto flex w-fit max-w-full flex-wrap justify-center"
+          className="mx-auto flex w-fit max-w-full flex-wrap justify-center shadow-[inset_0_-1px_0_var(--wiora-rule)]"
         >
           {landingScenes.map((item) => (
             <Tabs.Trigger
@@ -94,7 +94,7 @@ export function LandingCallPreview() {
           </ol>
           <div
             ref={preview}
-            className="landing-call-preview wiora-interview grid grid-rows-[auto_minmax(min-content,1fr)_auto] gap-y-5"
+            className="landing-call-preview landing-fade-frame wiora-interview grid grid-rows-[auto_minmax(min-content,1fr)_auto] gap-y-5"
           >
             <header aria-hidden className="flex items-start justify-between gap-3">
               <div>

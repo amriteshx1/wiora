@@ -11,6 +11,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { LandingHero } from "../components/landing-hero";
+import { LandingBento } from "../components/landing-bento";
 import { LandingCallPreview } from "../components/landing-call-preview";
 import { LandingCounterpartReel } from "../components/landing-counterpart-reel";
 import { LandingNav } from "../components/landing-nav";
@@ -62,6 +63,7 @@ export const HomeView = ({ plans }: { plans: LandingPlan[] }) => {
       <LandingProblem />
       <LandingCounterpartReel />
       <LandingStages />
+      <LandingBento />
       <LandingPricing plans={plans} />
 
       <section>
@@ -92,9 +94,9 @@ export const HomeView = ({ plans }: { plans: LandingPlan[] }) => {
         </div>
       </section>
 
-      <div className="landing-close">
+      <div className="landing-ending landing-fade-frame landing-shell">
         <section>
-          <Reveal className="landing-shell flex flex-col items-start justify-between gap-6 py-16 md:flex-row md:items-center md:py-20">
+          <Reveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-[36rem]">
               <h2 className="landing-section-title">Meet the other side.</h2>
               <p className="mt-3 max-w-[46ch] text-[15px] leading-relaxed text-white/65 md:text-base">

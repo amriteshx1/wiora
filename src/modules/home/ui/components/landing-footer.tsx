@@ -32,7 +32,7 @@ const columns = [
 export function LandingFooter() {
   return (
     <footer>
-      <div className="landing-shell grid gap-12 py-14 md:grid-cols-4 md:gap-10 md:py-16">
+      <div className="grid gap-8 pb-8 md:grid-cols-4 md:gap-10 md:pb-12">
         <div className="md:col-span-1">
           <div className="flex items-center gap-2">
             <Image
@@ -50,11 +50,11 @@ export function LandingFooter() {
           </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-x-8 gap-y-8 md:contents">
+        <div className="grid grid-cols-3 gap-3 sm:gap-8 md:contents">
           {columns.map((column) => (
             <div
               key={column.title}
-              className="flex min-w-[5.25rem] flex-col gap-3 md:min-w-[7rem]"
+              className="flex min-w-0 flex-col gap-3"
             >
               <p className="text-sm font-medium">{column.title}</p>
               {column.links.map((link) =>
@@ -81,7 +81,7 @@ export function LandingFooter() {
         </div>
       </div>
 
-      <div className="landing-shell flex flex-col gap-2 border-t border-white/15 py-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-white/50">© Wiora. All rights reserved.</p>
       </div>
     </footer>
