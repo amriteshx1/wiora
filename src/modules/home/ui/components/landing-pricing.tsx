@@ -30,7 +30,7 @@ export function LandingPricing({ plans }: { plans: LandingPlan[] }) {
 
         <div className="landing-pricing-grid">
           {plans.map((plan) => (
-            <article key={plan.id} className="landing-plan" data-featured={plan.highlighted || undefined}>
+            <article key={plan.id} className="landing-plan" data-plan={plan.id} data-featured={plan.highlighted || undefined}>
               <header className="landing-plan-header">
                 <h3 className="landing-plan-name">{plan.name}</h3>
                 {plan.badge ? <p className="landing-plan-badge"><span>{plan.badge}</span></p> : null}

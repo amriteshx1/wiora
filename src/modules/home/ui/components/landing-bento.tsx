@@ -31,11 +31,13 @@ export function LandingBento() {
           </div>
           <figure className="landing-bento-question">
             <figcaption><AudioLinesIcon aria-hidden="true" /> {pitch.counterpart}</figcaption>
+            <div aria-hidden="true" className="landing-bento-silk landing-soft-warm" />
             <blockquote>“Who already paid?”</blockquote>
           </figure>
         </article>
 
         <article className="landing-bento-tile landing-bento-brief">
+          <div aria-hidden="true" className="landing-bento-silk landing-soft-warm" />
           <header>
             <h3>Walk in with a brief</h3>
             <p>Review what Wiora found and what’s still unknown before you join.</p>
@@ -50,6 +52,7 @@ export function LandingBento() {
         </article>
 
         <article className="landing-bento-tile landing-bento-report">
+          <div aria-hidden="true" className="landing-bento-silk landing-report" />
           <header>
             <h3>Find the moment</h3>
             <p>Use the report, transcript, and recording to see where the conversation turned.</p>
@@ -75,6 +78,7 @@ export function LandingBento() {
               <div className="landing-bento-transcript-lines">
                 <span aria-hidden="true" />
                 <div className="landing-bento-selected-line">
+                  <div aria-hidden="true" className="landing-bento-silk landing-report" />
                   <time dateTime="PT43S">0:43</time>
                   <span aria-hidden="true" />
                 </div>

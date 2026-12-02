@@ -188,9 +188,6 @@ export default function FeaturesWithPanel({ items, toolbar, className }: Feature
               </motion.div>
             </AnimatePresence>
           </Card>
-          <div aria-hidden className="mt-4 h-px overflow-hidden bg-[var(--wiora-rule)]">
-            <div className="h-full origin-left bg-[var(--wiora-ink)]" style={{ transform: `scaleX(clamp(0, calc(var(--workflow-progress, 0) * ${count} - ${activeIndex}), 1))` }} />
-          </div>
         </div>
       </div>
     </div>

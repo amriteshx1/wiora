@@ -8,10 +8,9 @@ const counterparts = [
   { title: "Job interviews", role: "The interviewer", line: "What did you decide when the plan stopped working?" },
   { title: "Investor pitches", role: "The investor", line: "Who’s paying, and why did they choose you?" },
   { title: "Sales and client calls", role: "The buyer", line: "What happens if legal needs another week?" },
-  { title: "Negotiations", role: "The other side", line: "What can you offer if we hold the price?" },
+  { title: "Negotiations", role: "The counterparty", line: "What can you offer if we hold the price?" },
   { title: "Leadership talks", role: "The team lead", line: "What should I tell the team about this decision?" },
   { title: "Difficult conversations", role: "The colleague", line: "Why am I hearing about this now?" },
-  { title: "Your conversation", role: "The person you’re meeting", line: "Bring the situation. Meet the other side." },
 ];
 
 const surfaces = [
@@ -32,6 +31,9 @@ export function LandingCounterpartReel() {
       <h2 id="counterpart-reel-title" className="landing-section-title mx-auto max-w-[25ch] px-2 text-center">
         An AI counterpart for the conversation you have coming.
       </h2>
+      <p className="mx-auto mt-4 max-w-[42rem] px-2 text-center text-[15px] leading-relaxed text-[var(--wiora-mute)] md:text-base">
+        Rehearse interviews, pitches, and tough conversations with a counterpart who responds in role.
+      </p>
       <ul className="sr-only">
         {counterparts.map((item) => <li key={item.title}>{item.title}. {item.role}. {item.line}</li>)}
       </ul>

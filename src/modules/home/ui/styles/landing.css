@@ -134,7 +134,6 @@
   margin-inline: var(--bento-padding);
   margin-block-end: var(--bento-padding);
   border-radius: 20px;
-  background: var(--wiora-paper);
   color: var(--wiora-ink);
   padding: 1rem 1.25rem;
 }
@@ -154,10 +153,6 @@
   flex: none;
 }
 
-.landing-bento-question figcaption {
-  color: var(--wiora-mute);
-}
-
 .landing-bento-question blockquote {
   margin-block-start: 0.375rem;
   font-size: 1rem;
@@ -167,12 +162,39 @@
 .landing-bento-brief,
 .landing-bento-report {
   border: 1px solid var(--wiora-rule);
+}
+
+.landing-bento-brief,
+.landing-bento-report,
+.landing-bento-question,
+.landing-bento-selected-line {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: var(--wiora-paper);
 }
 
-.landing-bento-paper {
-  width: min(26rem, calc(100% - 2 * var(--bento-padding)));
-  align-self: flex-end;
+.landing-bento .landing-bento-silk {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  filter: grayscale(1) invert(1) contrast(0.66) brightness(1.13);
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+.landing-bento .landing-bento-silk.landing-soft-warm {
+  transform: scaleX(-1);
+}
+
+.landing-bento-question figcaption,
+.landing-bento-brief > header p,
+.landing-bento-report > header p {
+  color: #454442;
+}
+
+.landing-bento-paper,
+.landing-bento-moment {
   margin: 1.25rem var(--bento-padding) var(--bento-padding);
   border-radius: 20px;
   background: var(--bento-charcoal);
@@ -198,14 +220,6 @@
 .landing-bento-paper dd {
   margin-block-start: 0.125rem;
   font-size: 0.875rem;
-}
-
-.landing-bento-moment {
-  margin: 1.25rem var(--bento-padding) var(--bento-padding);
-  border-radius: 20px;
-  background: var(--bento-charcoal);
-  color: var(--wiora-paper);
-  padding: 1rem 1.25rem;
 }
 
 .landing-bento-moment figcaption {
@@ -304,7 +318,6 @@
   align-items: center;
   gap: 0.5rem;
   border-radius: 8px;
-  background: var(--wiora-paper);
   color: var(--wiora-ink);
   padding: 0.375rem 0.5rem;
   font-size: 0.75rem;
@@ -946,6 +959,18 @@
   padding: clamp(1.25rem, 2.4vw, 2rem);
   background: var(--plan-surface);
   color: var(--plan-text);
+}
+
+.landing-plan[data-plan="pro"] {
+  border-left-color: transparent;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.landing-plan[data-plan="super"] {
+  border-right-color: transparent;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 .landing-plan[data-featured] {
