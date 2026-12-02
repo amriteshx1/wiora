@@ -96,7 +96,7 @@ export const HomeView = ({ plans }: { plans: LandingPlan[] }) => {
 
       <div className="landing-ending landing-section-spacing landing-fade-frame landing-shell">
         <section>
-          <Reveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-[36rem]">
               <h2 className="landing-section-title">Meet the other side.</h2>
               <p className="mt-3 max-w-[46ch] text-[15px] leading-relaxed text-white/65 md:text-base">
@@ -106,7 +106,7 @@ export const HomeView = ({ plans }: { plans: LandingPlan[] }) => {
             <Button asChild className="h-10 shrink-0 rounded-full bg-white px-5 text-sm font-medium text-[#141414] shadow-none hover:bg-white/90">
               <Link href="/sign-up">Start a preparation</Link>
             </Button>
-          </Reveal>
+          </div>
         </section>
 
         <LandingFooter />
