@@ -1,6 +1,8 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, AudioLines, FileText, MessageCircle, RotateCcw } from "lucide-react";
 
 import { BxsQuoteAltLeftIcon, BxsQuoteAltRightIcon } from "@/components/ui/quote-icons";
 import { Reveal } from "@/modules/home/ui/components/landing-ui";
@@ -169,6 +171,13 @@ export function LandingSituations() {
 }
 
 export function LandingAfter() {
+  const reducedMotion = useReducedMotion();
+  const tileMotion = (index: number) => ({
+    initial: reducedMotion ? false : { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.15 },
+    transition: { duration: 0.55, delay: index * 0.08 },
+  });
   return (
     <section>
       <div className="landing-shell flex flex-col gap-8 py-16 md:gap-10 md:py-24">
@@ -181,71 +190,33 @@ export function LandingAfter() {
           </p>
         </Reveal>
 
-        <div className="grid gap-2.5 md:grid-cols-6 md:grid-rows-3">
-          <article className="landing-soft-cool order-3 flex flex-col rounded-[24px] p-5 text-white md:order-none md:col-span-2 md:row-span-2 md:p-6">
-            <p className="text-[13px] text-white/55">Moments</p>
-            <p className="mt-2 max-w-[40ch] text-[1.1rem] font-normal leading-snug tracking-[-0.03em] md:text-[1.25rem]">
-              The follow-up you did not have a number for.
-            </p>
-            <p className="mt-2 hidden max-w-[46ch] text-sm leading-relaxed text-white/65 md:block">
-              The pause after they asked for proof. Open the moment, jump to
-              that second in the recording, and hear the turn again.
-            </p>
-          </article>
-
-          <article className="landing-report order-4 flex min-h-[240px] flex-col justify-between rounded-[24px] p-5 md:order-none md:col-span-2 md:row-span-3 md:min-h-[340px] md:p-7">
-            <p className="max-w-[36ch] rounded-[16px] bg-white/12 px-3.5 py-2 text-[13px] leading-snug text-white/85">
-              Then why hasn&apos;t anyone else done this?
-            </p>
-            <div className="mt-8">
-              <p className="text-[13px] text-white/55">Report</p>
-              <p className="mt-2 max-w-[40ch] text-[1.3rem] font-normal leading-snug tracking-[-0.03em] text-white md:text-[1.5rem]">
-                You restated the category when they asked who already paid.
-              </p>
-              <p className="mt-2 max-w-[46ch] text-sm leading-relaxed text-white/65">
-                What failed in that turn, why, and what a stronger answer needed.
-              </p>
-            </div>
-          </article>
-
-          <article className="order-1 rounded-[24px] bg-[var(--wiora-mist)] p-4 md:order-none md:col-span-1 md:p-5">
-            <p className="text-[16px] font-medium tracking-tight">Transcript</p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--wiora-mute)]">
-              Search what was said, line by line.
-            </p>
-          </article>
-          <article className="order-2 rounded-[24px] bg-[var(--wiora-mist)] p-4 md:order-none md:col-span-1 md:p-5">
-            <p className="text-[16px] font-medium tracking-tight">Recording</p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--wiora-mute)]">
-              Hear the conversation back.
-            </p>
-          </article>
-
-          <article className="landing-soft-warm order-5 flex flex-col rounded-[24px] p-5 text-white md:order-none md:col-span-2 md:row-span-2 md:p-6">
-            <p className="text-[13px] text-white/55">Ask</p>
-            <p className="mt-2 max-w-[40ch] text-[1.1rem] font-normal leading-snug tracking-[-0.03em] md:text-[1.25rem]">
-              Why that answer failed, asked in your own words.
-            </p>
-            <p className="mt-2 hidden max-w-[46ch] text-sm leading-relaxed text-white/65 md:block">
-              Grounded in this run&apos;s report and the chat that follows - not
-              in the brief from before you joined.
-            </p>
-          </article>
-
-          <article className="order-6 rounded-[24px] bg-[var(--wiora-mist)] p-4 md:order-none md:col-span-1 md:p-5">
-            <p className="text-[16px] font-medium tracking-tight">Practice this again</p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--wiora-mute)]">
-              Run the weak turn again.
-            </p>
-          </article>
-          <article className="order-7 rounded-[24px] bg-[var(--wiora-mist)] p-4 md:order-none md:col-span-1 md:p-5">
-            <p className="text-[16px] font-medium tracking-tight">Next practice</p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--wiora-mute)]">
-              Same brief, new live session.
-            </p>
-          </article>
+        <div className="grid gap-3 md:grid-cols-6">
+          <motion.article {...tileMotion(0)} className="landing-report relative order-first flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[24px] p-6 text-white md:col-span-4 md:p-8">
+            <div className="relative z-10 max-w-md"><p className="text-sm text-white/65">Your session report</p><h3 className="mt-3 text-2xl font-medium tracking-tight md:text-3xl">See what happened in the moments that mattered.</h3></div>
+            <motion.div initial={reducedMotion ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.65, delay: 0.3 }} className="relative z-10 mt-8 max-w-lg rounded-2xl border border-white/20 bg-[#141414]/80 p-5 backdrop-blur-md">
+              <p className="text-xs text-white/55">A moment from your conversation</p>
+              <p className="mt-3 text-base leading-relaxed">“Then why hasn’t anyone else done this?”</p>
+              <div className="mt-4 border-t border-white/15 pt-4 text-sm leading-relaxed text-white/70"><span className="text-white">The opportunity.</span> Lead with one customer and one number.</div>
+            </motion.div>
+          </motion.article>
+          <motion.article {...tileMotion(1)} className="landing-soft-cool relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[24px] p-6 text-white md:col-span-2 md:p-7">
+            <div><p className="text-sm text-white/65">Moments</p><h3 className="mt-3 text-2xl tracking-tight">Go back to the turn that changed everything.</h3></div>
+            <div className="relative mt-8 rounded-xl border border-white/20 bg-black/25 p-4 backdrop-blur-sm"><div className="flex items-center gap-3"><span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[#141414]"><AudioLines size={18}/></span><div><p className="text-sm">The follow-up</p><p className="mt-1 text-xs text-white/65">Hear that moment again</p></div></div><div aria-hidden className="mt-4 h-px bg-white/20"><motion.div className="h-full origin-left bg-white/80" initial={reducedMotion ? { scaleX: 1 } : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 2, delay: 0.4, ease: 'easeInOut' }}/></div></div>
+          </motion.article>
+          <motion.article {...tileMotion(2)} className="relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[24px] bg-[var(--wiora-mist)] p-6 md:col-span-2 md:p-7">
+            <div><FileText size={20} strokeWidth={1.5}/><h3 className="mt-5 text-xl tracking-tight">Every word, within reach.</h3><p className="mt-2 text-sm leading-relaxed text-[var(--wiora-mute)]">Read the transcript and find the exchange you want to revisit.</p></div>
+            <div aria-hidden className="mt-7 space-y-2.5"><div className="h-1.5 w-4/5 rounded-full bg-black/15"/><div className="h-1.5 w-full rounded-full bg-black/10"/><div className="h-1.5 w-2/3 rounded-full bg-black/10"/></div>
+          </motion.article>
+          <motion.article {...tileMotion(3)} className="landing-soft-warm relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[24px] p-6 text-white md:col-span-2 md:p-7">
+            <div><MessageCircle size={20} strokeWidth={1.5}/><h3 className="mt-5 text-xl tracking-tight">Ask a better question.</h3><p className="mt-2 text-sm leading-relaxed text-white/70">Explore your report in your own words.</p></div>
+            <div className="mt-7 rounded-xl border border-white/20 bg-black/25 px-4 py-3 text-sm backdrop-blur-sm">Why did that answer fall short?</div>
+          </motion.article>
+          <motion.article {...tileMotion(4)} className="relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[24px] bg-[#171717] p-6 text-white md:col-span-2 md:p-7">
+            <div><RotateCcw size={20} strokeWidth={1.5}/><h3 className="mt-5 text-xl tracking-tight">Take another run.</h3><p className="mt-2 text-sm leading-relaxed text-white/60">Practice a weak turn again, or start a new session with the same brief.</p></div>
+            <div className="mt-7 flex items-center justify-between border-t border-white/20 pt-4 text-sm"><span>Next practice</span><ArrowUpRight size={17}/></div>
+          </motion.article>
         </div>
-      </div>
+</div>
     </section>
   );
 }

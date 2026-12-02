@@ -18,9 +18,7 @@ import { LandingPricing, type LandingPlan } from "../components/landing-pricing"
 import { LandingStages } from "../components/landing-stages";
 import { LandingFooter } from "../components/landing-footer";
 import {
-  LandingAfter,
   LandingProblem,
-  LandingSituations,
 } from "../components/landing-story";
 import { Reveal } from "../components/landing-ui";
 
@@ -64,8 +62,6 @@ export const HomeView = ({ plans }: { plans: LandingPlan[] }) => {
       <LandingProblem />
       <LandingCounterpartReel />
       <LandingStages />
-      <LandingSituations />
-      <LandingAfter />
       <LandingPricing plans={plans} />
 
       <section>
