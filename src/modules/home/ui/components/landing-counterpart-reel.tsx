@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import { TiltedGridHero } from "@/components/ui/tilted-grid-hero";
 
@@ -25,6 +25,15 @@ const surfaces = [
 export function LandingCounterpartReel() {
   const section = useRef<HTMLElement>(null);
   const visible = useInView(section, { amount: 0.15 });
+  const [pageVisible, setPageVisible] = useState(true);
+  const paused = !visible || !pageVisible;
+
+  useEffect(() => {
+    const update = () => setPageVisible(!document.hidden);
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
 
   return (
     <section ref={section} aria-labelledby="counterpart-reel-title" className="landing-shell pt-10 md:pt-14">
@@ -46,8 +55,8 @@ export function LandingCounterpartReel() {
         axis={50}
         curve={52}
         fade={8}
-        paused={!visible}
-        className="mt-6 h-[360px] w-full sm:h-[430px] md:mt-10 lg:h-[470px]"
+        paused={paused}
+        className="mt-10 hidden h-[470px] w-full lg:block"
         renderTile={(index, sequence) => {
           const item = counterparts[index];
           return (
@@ -66,6 +75,26 @@ export function LandingCounterpartReel() {
           );
         }}
       />
+      <div className="landing-counterpart-strip mt-6 lg:hidden" data-paused={!pageVisible} aria-hidden="true">
+        <div className="landing-counterpart-strip-track">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="landing-counterpart-strip-set">
+              {counterparts.map((item, index) => (
+                <div key={item.title} className="landing-counterpart-tile landing-counterpart-strip-card">
+                  {index % 2 === 1 && <div className={`landing-counterpart-surface ${surfaces[index]}`} />}
+                  <div className="relative z-[2] flex h-full flex-col justify-between gap-4 p-4">
+                    <p className="text-xs text-white/65">{item.role}</p>
+                    <div>
+                      <p className="text-lg leading-tight tracking-tight">{item.title}</p>
+                      <p className="mt-2 text-xs leading-relaxed text-white/75">“{item.line}”</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

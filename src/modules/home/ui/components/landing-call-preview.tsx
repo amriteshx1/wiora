@@ -166,18 +166,36 @@ export function LandingCallPreview() {
               </div>
             </header>
 
-            <div aria-hidden className="grid grid-cols-2 items-center gap-x-4 gap-y-3 self-center md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,0.85fr)] md:gap-x-8">
-              <div className="relative mx-auto aspect-square w-full max-w-[7.5rem] md:max-w-72">
-                <MatrixOrb
-                  state={userSpeaking ? "listening" : counterpartSpeaking ? "thinking" : "idle"}
-                  paused={!animating}
-                  size={288}
-                  color="#f5f5f4"
-                  className="absolute inset-0 [&_canvas]:max-h-full [&_canvas]:max-w-full"
-                />
+            <div aria-hidden className="grid grid-cols-2 items-center gap-x-4 gap-y-4 self-center lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,0.85fr)] lg:gap-x-8 lg:gap-y-3">
+              <div className="flex min-w-0 flex-col items-center gap-2 lg:contents">
+                <div className="relative mx-auto aspect-square w-full max-w-[5rem] sm:max-w-24 lg:max-w-72">
+                  <MatrixOrb
+                    state={userSpeaking ? "listening" : counterpartSpeaking ? "thinking" : "idle"}
+                    paused={!animating}
+                    size={288}
+                    color="#f5f5f4"
+                    className="absolute inset-0 [&_canvas]:max-h-full [&_canvas]:max-w-full"
+                  />
+                </div>
+                <p className="text-center text-xs text-white/55 lg:hidden">{scene.counterpart}</p>
               </div>
 
-              <ol className="col-span-2 row-start-2 mx-auto grid min-h-[13rem] w-full max-w-xl grid-rows-3 gap-1 md:col-span-1 md:col-start-2 md:row-start-1 md:min-h-[14rem]">
+              <div className="mx-auto flex w-full max-w-[5rem] flex-col items-center gap-2 sm:max-w-24 lg:col-start-3 lg:row-start-1 lg:max-w-40">
+                <div className={cn(
+                  "relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[20px] border border-white/10 bg-black/30 text-xl font-medium tracking-tight transition-colors motion-reduce:transition-none lg:rounded-[24px] lg:text-2xl",
+                  userSpeaking && "border-[#c4a07a]/60",
+                )}>
+                  {cameraOn ? (
+                    <video ref={attachCamera} autoPlay muted playsInline className="absolute inset-0 size-full -scale-x-100 object-cover" />
+                  ) : "Y"}
+                  <span className="absolute bottom-2 left-2 flex size-5 items-center justify-center rounded-full border border-white/10 bg-black/50 lg:bottom-3 lg:left-3 lg:size-7">
+                    {cameraOn ? <VideoIcon className="size-3 lg:size-3.5" /> : <VideoOffIcon className="size-3 lg:size-3.5" />}
+                  </span>
+                </div>
+                <p className="text-xs text-white/55">You</p>
+              </div>
+
+              <ol className="col-span-2 row-start-2 mx-auto grid w-full max-w-xl gap-1 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:min-h-[14rem] lg:grid-rows-3">
                 {lines.map((line, index) => {
                   const own = index !== 1;
                   const visible = index < completedTurns;
@@ -216,23 +234,7 @@ export function LandingCallPreview() {
                   );
                 })}
               </ol>
-
-              <div className="mx-auto flex w-full max-w-[6rem] flex-col items-center gap-2 md:max-w-40">
-                <div className={cn(
-                  "relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[20px] border border-white/10 bg-black/30 text-xl font-medium tracking-tight transition-colors motion-reduce:transition-none md:rounded-[24px] md:text-2xl",
-                  userSpeaking && "border-[#c4a07a]/60",
-                )}>
-                  {cameraOn ? (
-                    <video ref={attachCamera} autoPlay muted playsInline className="absolute inset-0 size-full -scale-x-100 object-cover" />
-                  ) : "Y"}
-                  <span className="absolute bottom-2 left-2 flex size-5 items-center justify-center rounded-full border border-white/10 bg-black/50 md:bottom-3 md:left-3 md:size-7">
-                    {cameraOn ? <VideoIcon className="size-3 md:size-3.5" /> : <VideoOffIcon className="size-3 md:size-3.5" />}
-                  </span>
-                </div>
-                <p className="text-xs text-white/55">You</p>
-              </div>
             </div>
-
             <div className="flex flex-col items-center gap-2">
               <div className="flex items-center gap-1.5 rounded-full border border-white/12 bg-[#1a1a1a]/80 px-2 py-1.5">
                 <button

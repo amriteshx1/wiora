@@ -75,7 +75,7 @@ export function TiltedGridHero({
     if (!element) return;
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
-      const next = measure(width, height, tileHeight, aspect, Math.max(0, gap), bend);
+      const next = measure(Math.round(width), Math.round(height), tileHeight, aspect, Math.max(0, gap), bend);
       setLayout((previous) =>
         previous?.columns === next.columns && previous.sweep === next.sweep &&
         previous.unit === next.unit && previous.limit === next.limit ? previous : next,
@@ -102,8 +102,9 @@ export function TiltedGridHero({
       ${hide + 0.001}%, ${100 - hide - 0.001}% { visibility: visible; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .${tile} { animation-play-state: paused !important; }
+      .${tile} { animation-play-state: paused; }
     }
+    [data-orbit-paused='true'] .${tile} { animation-play-state: paused; }
   `;
   const duration = columns * pace;
   const share = aspect / SLICES;
@@ -112,7 +113,7 @@ export function TiltedGridHero({
   const mask = `linear-gradient(90deg,transparent,#000 ${edge}%,#000 ${100 - edge}%,transparent)`;
 
   return (
-    <div ref={ref} className={cn("relative overflow-hidden", className)} {...props} style={{ containerType: "size", ...props.style }}>
+    <div ref={ref} className={cn("relative overflow-hidden", className)} {...props} data-orbit-paused={paused} style={{ containerType: "size", ...props.style }}>
       <style>{css}</style>
       <div
         aria-hidden
@@ -132,7 +133,6 @@ export function TiltedGridHero({
           const sequence = shown[index] ?? first;
           const item = sequence % count;
           const image = images?.[item];
-          const timing = `${duration}s linear ${-index * pace}s infinite`;
           return (
             <div
               key={index}
@@ -143,8 +143,12 @@ export function TiltedGridHero({
                 width: u(aspect),
                 height: u(1),
                 transformStyle: renderTile ? "flat" : "preserve-3d",
-                animation: `${orbit} ${timing}`,
-                animationPlayState: paused ? "paused" : "running",
+                backfaceVisibility: renderTile ? "hidden" : undefined,
+                animationName: orbit,
+                animationDuration: `${duration}s`,
+                animationTimingFunction: "linear",
+                animationDelay: `${-index * pace}s`,
+                animationIterationCount: "infinite",
               } as React.CSSProperties}
               onAnimationIteration={(event) => {
                 if (event.target !== event.currentTarget) return;

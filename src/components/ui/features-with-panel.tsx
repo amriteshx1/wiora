@@ -6,6 +6,7 @@ import { CheckIcon } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { getPinnedScrollRange } from "@/lib/pinned-scroll";
 
 export interface FeatureItem {
   id: string;
@@ -73,9 +74,8 @@ export default function FeaturesWithPanel({ items, toolbar, className }: Feature
     let frame = 0;
     const update = () => {
       frame = 0;
-      const top = parseFloat(getComputedStyle(panel).top) || 0;
-      const travel = element.offsetHeight - panel.offsetHeight;
-      const progress = Math.min(1, Math.max(0, (top - element.getBoundingClientRect().top) / Math.max(1, travel)));
+      const { start, distance } = getPinnedScrollRange(element, panel);
+      const progress = Math.min(1, Math.max(0, (window.scrollY - start) / distance));
       element.style.setProperty("--workflow-progress", String(progress));
       setActiveIndex(Math.min(count - 1, Math.floor(progress * count)));
     };
@@ -102,10 +102,9 @@ export default function FeaturesWithPanel({ items, toolbar, className }: Feature
     if (!element || !panel) return;
     setActiveIndex(index);
     if (reducedMotion) return;
-    const top = parseFloat(getComputedStyle(panel).top) || 0;
-    const travel = element.offsetHeight - panel.offsetHeight;
+    const { start, distance } = getPinnedScrollRange(element, panel);
     window.scrollTo({
-      top: element.getBoundingClientRect().top + window.scrollY - top + travel * (index + 0.15) / count,
+      top: start + distance * (index + 0.15) / count,
       behavior: "instant",
     });
   }
@@ -113,7 +112,7 @@ export default function FeaturesWithPanel({ items, toolbar, className }: Feature
   if (!active) return null;
 
   return (
-    <div ref={track} className={cn("landing-workflow-track", className)} style={{ "--workflow-step-count": count } as CSSProperties}>
+    <div ref={track} className={cn("landing-workflow-track", className)}>
       <div ref={pin} className="landing-workflow-pin">
         <div className="min-w-0">
           {toolbar && <div className="mb-5">{toolbar}</div>}

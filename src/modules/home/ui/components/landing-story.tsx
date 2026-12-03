@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, AudioLines, FileText, MessageCircle, RotateCcw } from "lucide-react";
 
 import { BxsQuoteAltLeftIcon, BxsQuoteAltRightIcon } from "@/components/ui/quote-icons";
+import { getPinnedScrollRange } from "@/lib/pinned-scroll";
 import { Reveal } from "@/modules/home/ui/components/landing-ui";
 
 const situations = [
@@ -69,10 +70,9 @@ export function LandingProblem() {
     function update() {
       frame = 0;
       if (!element || !sticky) return;
-      const top = parseFloat(getComputedStyle(sticky).top) || 0;
-      const distance = element.offsetHeight - sticky.offsetHeight;
+      const { start, distance } = getPinnedScrollRange(element, sticky);
       const progress = preference.matches ? 1 : Math.min(1, Math.max(0,
-        (top - element.getBoundingClientRect().top) / Math.max(1, distance * 0.85),
+        (window.scrollY - start) / distance,
       ));
       element.style.setProperty("--statement-progress", String(progress));
     }

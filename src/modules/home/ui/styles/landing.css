@@ -1,4 +1,6 @@
 .landing-root {
+  --landing-pinned-travel: 200vh;
+  --landing-pinned-travel: 200svh;
   --wiora-ink: #141414;
   --wiora-paper: #faf9f7;
   --wiora-mist: #f6f5f2;
@@ -379,8 +381,8 @@
 }
 
 .landing-statement {
-  min-height: calc(300vh - 84px);
-  min-height: calc(300svh - 84px);
+  min-height: calc(100vh - 84px + var(--landing-pinned-travel));
+  min-height: calc(100svh - 84px + var(--landing-pinned-travel));
   margin-block: 0.5rem 2rem;
 }
 
@@ -454,8 +456,7 @@
 .landing-workflow-track::after {
   content: "";
   display: block;
-  height: calc(var(--workflow-step-count) * 60vh);
-  height: calc(var(--workflow-step-count) * 60svh);
+  height: var(--landing-pinned-travel);
 }
 
 .landing-workflow-pin {
@@ -581,6 +582,58 @@
   border-radius: inherit;
 }
 
+.landing-counterpart-strip {
+  --counterpart-card-width: min(72vw, 17rem);
+  --counterpart-card-gap: 0.75rem;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 0.75rem, #000 calc(100% - 0.75rem), transparent);
+}
+
+.landing-counterpart-strip-track,
+.landing-counterpart-strip-set {
+  display: flex;
+  width: max-content;
+}
+
+.landing-counterpart-strip-track {
+  animation: landing-counterpart-pan 48s linear infinite;
+}
+
+.landing-counterpart-strip[data-paused="true"] .landing-counterpart-strip-track {
+  animation-play-state: paused;
+}
+
+.landing-counterpart-strip-set {
+  gap: var(--counterpart-card-gap);
+  padding-inline-end: var(--counterpart-card-gap);
+}
+
+.landing-counterpart-strip-card {
+  width: var(--counterpart-card-width);
+  height: auto;
+  min-height: 10rem;
+}
+
+@keyframes landing-counterpart-pan {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-counterpart-strip {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .landing-counterpart-strip-track {
+    animation: none;
+  }
+
+  .landing-counterpart-strip-set + .landing-counterpart-strip-set {
+    display: none;
+  }
+}
+
 .landing-fade-frame {
   --call-fade: clamp(1rem, 3vw, 2.5rem);
   position: relative;
@@ -593,6 +646,14 @@
 .landing-call-preview.wiora-interview {
   --landing-frame-surface: var(--background);
   background-color: transparent;
+}
+
+@media (max-width: 1023px) {
+  .landing-call-preview.wiora-interview {
+    min-height: auto;
+    grid-template-rows: auto auto auto;
+    padding-block: calc(var(--call-fade) + 0.75rem);
+  }
 }
 
 .landing-ending {
